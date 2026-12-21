@@ -1,0 +1,77 @@
+@font-face {
+  font-family: "Sinsick Works";
+  src: url("/sinsick-font/fonts/SinsickWorks-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+:root {
+  --paper: #faf3e6;
+  --edge: #39332746;
+  --letter: "Sinsick Works", "Apple SD Gothic Neo", sans-serif;
+  color: #211e19;
+  background: var(--paper);
+  font: 16px/1.65 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  word-break: keep-all;
+}
+* { box-sizing: border-box }
+body { max-width: 1190px; width: 88%; margin: auto }
+header, footer, h1, li div { display: flex; align-items: center; flex-wrap: wrap }
+header, footer { justify-content: space-between; gap: .4rem 2rem; padding-block: 24px }
+h1, h2, h3, ul, p { margin: 0 }
+h1 { gap: .25rem 1rem; font-size: 14px }
+h1 span { font: 900 20px/1 var(--letter); letter-spacing: .04em }
+a { color: inherit; text-decoration: none; text-underline-offset: .24em }
+a:focus-visible { outline: 3px solid; outline-offset: 4px }
+header a, footer a { font: 700 14px/2 ui-monospace, monospace }
+main { display: grid; grid-template-columns: repeat(2, 1fr); border-block: 2px solid }
+section { --ink: #b82012; padding-block: 32px }
+#mfg { border-right: 1px solid var(--edge); padding-right: 8% }
+#labs { --ink: #133a96; padding-left: 8% }
+h2 a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(140px, 13vw, 177px);
+  color: var(--ink);
+  font: 900 clamp(38px, 4.25vw, 60px)/1.14 var(--letter);
+  letter-spacing: -.045em;
+}
+h2 [lang] { font: 700 14px/1.6 ui-monospace, monospace; letter-spacing: .08em; margin-bottom: .5em }
+.model { position: absolute; right: 0; width: 35%; max-width: 182px }
+#labs .model { width: 38%; max-width: 204px }
+img { display: block; width: 100%; height: auto }
+.eyes { position: absolute; width: 47.5%; inset: 26.25% }
+p { letter-spacing: -.024em; text-wrap: pretty }
+section > p { margin: 20px 0 26px; max-width: 32em; font-size: clamp(16px, 1.33vw, 19px) }
+ul { padding: 0; list-style: none; border-top: 2px solid var(--ink) }
+li { padding: 19px 0 15px; min-height: 134px }
+li + li { border-top: 1px solid var(--edge) }
+h3 a { display: block; font: 900 24px/1.6 var(--letter); letter-spacing: -.02em }
+h3 a:after { content: "↗"; float: right; color: var(--ink); font: 20px/1.8 system-ui }
+h3 span { font: 600 14px/1.6 ui-monospace, monospace; color: var(--ink) }
+li p { font-size: 15px }
+li div { gap: 0 1.25em; margin-top: .4rem }
+li div a { font-weight: 700; font-size: 14px; line-height: 2.2; color: var(--ink); text-decoration: underline }
+footer { font-size: 14px; color: #554c40 }
+@media (hover: hover) {
+  a:hover { text-decoration: underline }
+  h3 a:hover { color: var(--ink) }
+  li div a:hover { color: #211e19 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .model { transition: transform .25s ease }
+  h2 a:is(:hover,:focus-visible) .model { transform: translateY(-5px) rotate(3deg) }
+}
+@media (max-width: 850px) {
+  body { max-width: 570px }
+  main { display: block }
+  #mfg, #labs { border-right: none; padding: 20px 0 }
+  #labs { border-top: 2px solid }
+  h2 a { font-size: clamp(30px, 8.6vw, 52px); min-height: clamp(96px, 32vw, 176px) }
+  section > p { margin-top: 14px }
+  li { min-height: 0 }
+  header, footer { padding-block: 16px; gap: .3rem .6rem }
+  h1 { flex-direction: column; align-items: flex-start; font-size: 13px }
+  h1 span { font-size: 17px }
+}
